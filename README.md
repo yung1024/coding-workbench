@@ -1,0 +1,141 @@
+# 通用编码工作台模板
+
+一套开箱即用的纯本地编码工作台：阅读本地材料、划选或框选标注、按自定义量规选码、自动保存到浏览器，并可导出 JSON 备份与 Excel 结果。**不依赖任何服务器，不含任何真实课题数据。**
+
+模板自带一个可运行的示例案例 `DEMO-01`（2 份虚构示例材料、2 个领域、4 个变量，覆盖单选、多选、`0`/`X` 特殊码与判断理由）和一个空白模板 `platforms/_template/`。
+
+---
+
+## 1 分钟快速体验
+
+### macOS
+双击 `启动工作台.command`，浏览器会自动打开 <http://127.0.0.1:8768/>。关闭时回到终端按 `Ctrl + C`。
+
+### Windows
+双击 `启动工作台.bat`，浏览器会自动打开 <http://127.0.0.1:8768/>。关闭时回到命令行按 `Ctrl + C`。
+
+### 任意平台（手动启动）
+在本目录执行：
+
+```sh
+python3 -m http.server 8768 --bind 127.0.0.1
+```
+
+然后打开 <http://127.0.0.1:8768/>。
+
+> 也可以直接双击 `index.html` 离线打开；本地静态服务只是为了让浏览器更稳定地读取材料与手册。
+
+### 体验流程
+
+1. 点右上角「编码者 / 轮次」，填一个编码者标识（如 `C01`）和轮次（如 `R01`），开始本轮。
+2. 左侧目录选一个观测点（如 `V1`）。中间自动打开对应示例材料。
+3. 在材料正文上**划选一段文字**（或图片上拖框），按确认卡保存标注；可填写备注与关联选项。
+4. 右侧按手册定义选择代码（单选或多选），可填写判断理由；点「保存编码」或「保存并下一项」。
+5. 顶部「备份导出」下载 JSON；「本轮检查 → 导出 Excel 结果」下载 XLSX。刷新或重开页面后，用同一编码者/轮次可恢复本机记录。
+
+---
+
+## 目录结构
+
+```text
+index.html                  入口页面
+启动工作台.command/.bat      一键本地静态服务（Mac / Windows）
+00_模板制作计划.md           模板改造清单（留档）
+AGENTS.md                   维护规范
+data/
+  manual.js                 示例量规（BC_MANUAL）
+  manual-labels.js          变量短名称（BC_MANUAL_LABELS）
+rules/
+  handbook.html             示例编码手册（弹窗 + 独立打开）
+  handbook-source.txt       手册纯文本对应物
+platforms/
+  catalog.js                平台目录（默认 DEMO-01）
+  DEMO-01/                  可运行示例案例（配置 + 5 份数据 + 2 份材料）
+  _template/config.js       空白平台模板
+assets/                     共用程序
+scripts/                    校验、建平台、打包、生成标注副件
+tests/                      单元与校验测试
+trial-viewers/              由示例材料生成的无脚本标注阅读副件
+```
+
+---
+
+## 改成自己的课题
+
+只需修改 2–3 类文件，程序本身不用动。
+
+### 第 1 步：替换量规与手册
+
+- 编辑 `data/manual.js`：填写自己的 `domains`、`indicators`、`variables` 与 `globalRules` 等。变量 ID 自行命名（如 `Q1`），`type` 含 `多选` 才会显示为复选框；特殊码用 `special: '0'` / `special: 'X'`。
+- 编辑 `data/manual-labels.js`：让每个变量 ID 都有短名称。
+- 编辑 `rules/handbook.html`：页面顶部的 `data-manual-version` 要与 `manual.js` 的 `version` 一致；每个变量一个 `id="variable-<变量ID>"` 的锚点，供弹窗定位。
+
+### 第 2 步：新增自己的案例目录
+
+推荐复制示例后改名：
+
+```sh
+cp -R platforms/DEMO-01 platforms/MY-CASE
+# 或用脚本生成空白待接入平台
+node scripts/create-platform.mjs --id MY-CASE --title "我的案例"
+```
+
+然后编辑 `platforms/MY-CASE/` 下的文件：
+
+| 文件 | 作用 |
+|---|---|
+| `config.js` | 平台身份、存储前缀、文件清单、导出文件名 |
+| `evidence.js` | 材料清单（`BC_BATCH`），`materialCount` 必须等于 `evidence.length` |
+| `relations.js` | 变量/指标与材料的对应关系（`BC_RELATIONS`） |
+| `reading-map.js` | 每个变量的固定首读位置（`BC_READING_MAP`） |
+| `display-map.js` | 重复隐藏映射（`BC_DISPLAY_MAP`） |
+| `web-sources.js` | 在线来源登记（`BC_WEB_SOURCES`，可为空） |
+| `materials/` | 本地材料文件（HTML/PDF/图片） |
+
+最后在 `platforms/catalog.js` 登记新案例，并把 `defaultPlatform` 指向它。
+
+### 第 3 步：校验并生成标注副件
+
+```sh
+node scripts/validate-platform.mjs                 # 校验全部已登记平台
+node scripts/build-annotation-trial.mjs            # 为本地 HTML 材料生成可标注副件与指纹
+```
+
+> HTML 材料需是无脚本的静态正文；生成脚本会为它注入受控的标注脚本并写入 `assets/annotation-sources.js`。PDF 与图片无需此步骤即可框选标注。
+
+详细说明见 [PLATFORM_CONFIG.md](PLATFORM_CONFIG.md)。
+
+---
+
+## 分发盲编与回收
+
+1. **打包成 zip**：把整个模板目录压缩后发给编码员；或在自己机器上生成单案例离线包：
+   ```sh
+   node scripts/build-platform.mjs --platform DEMO-01 --out /绝对路径/交付目录
+   ```
+   交付包只包含案例材料与程序，**不含任何人的编码结果**。
+2. **隔离存储**：每位编码员填写自己的「编码者 / 轮次」。本机记录按 `平台 + 编码者 + 轮次 + 量规版本` 隔离在同一浏览器里，互不覆盖。
+3. **回收**：编码员用「备份导出」发回 JSON；协调者用「本轮检查 → 导入备份」逐份核对后另存。JSON 含记录、标注与引用；Excel 便于阅读核对，但**完整恢复必须用 JSON**。
+4. **换设备前**：先导出 JSON，再迁移目录或清理浏览器。个人记录只存在浏览器 LocalStorage，Git 不会保存它们。
+
+---
+
+## 校验与测试
+
+```sh
+node scripts/validate-platform.mjs          # 配置一致性校验
+node --test tests/*.test.mjs                # 全部 JS 测试
+```
+
+启动后在浏览器核对：页面无 404 与控制台报错；`DEMO-01` 四个变量均可切换；两份材料可阅读、可划选标注、可选码、自动保存、JSON/XLSX 导出正常。
+
+---
+
+## 设计约定
+
+- 默认纯静态本地运行：`assets/runtime-config.js` 中 `BC_SERVER.enabled = false`，材料加载不会请求任何同步服务。
+- 材料配置只描述来源与导航，禁止包含 `records`、`drafts`、`judgments`、`recommendedCodes`、`answers` 等结果字段。
+- 固定阅读入口只表示从哪里开始读，不表示证据充分，也不推荐任何代码；`0` 与 `X` 互斥，不用它们代替缺失材料。
+- 模板中的机构、产品、版本和日期均为虚构演示内容。
+
+程序版本见 `assets/app-version.js`；示例量规版本见 `data/manual.js`。

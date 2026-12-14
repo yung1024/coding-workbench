@@ -1,0 +1,29 @@
+.bc .bc-reading-modes{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px;font-size:11px}
+.bc .bc-reading-modes button{font-size:12px;padding:6px 11px}
+.bc .bc-reading-modes button[aria-pressed=true]{background:#e5eddf;border-color:#a8bfa9;color:#215d4c}
+.bc .bc-reading-modes span{color:var(--bc-muted)}
+.bc .bc-web-reader{padding:14px 18px 24px}
+.bc .bc-web-reader.bc-web-expanded{position:fixed;inset:14px;z-index:50;background:#f7f8f4;overflow:auto;border:1px solid var(--bc-line);box-shadow:0 8px 35px #20352b30;border-radius:8px}
+.bc .bc-web-intro{font-size:12px;margin-bottom:12px}
+.bc .bc-web-intro strong{font-size:15px;font-weight:550}
+.bc .bc-web-intro p{margin-top:6px;color:var(--bc-muted)}
+.bc .bc-web-provenance{font-size:11px}
+.bc .bc-web-url{display:block;font-size:11px;margin-top:7px;overflow-wrap:anywhere}
+.bc .bc-web-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:11px}
+.bc .bc-web-tools button{font-size:12px}
+.bc .bc-web-tools span{color:var(--bc-muted)}
+.bc .bc-web-status{padding:9px 12px;background:#eef2e9;border:1px solid var(--bc-line);font-size:11px;margin-bottom:10px}
+.bc .bc-web-frame-host{width:100%;min-height:280px;background:white;border:1px solid var(--bc-line)}
+.bc .bc-web-frame-host iframe{display:block;width:100%;height:max(620px,75vh);border:0;background:white}
+.bc .bc-web-unavailable{padding:38px 25px;font-size:13px;line-height:1.9;min-height:280px}
+.bc .bc-web-unavailable p{margin-top:12px;color:var(--bc-muted)}
+.bc .bc-web-fallback{font-size:11px;color:var(--bc-muted);margin-top:10px}
+.bc .bc-web-citation{margin-top:18px;font-size:12px;border-top:1px solid var(--bc-line);padding-top:13px}
+.bc .bc-web-citation summary{cursor:pointer;color:var(--bc-green)}
+.bc .bc-web-citation p{margin-top:9px;color:var(--bc-muted)}
+.bc .bc-web-citation label{margin-top:10px;font-size:11px}
+.bc .bc-web-citation input{margin-top:5px}
+.bc .bc-web-confirm{display:flex;gap:8px;align-items:center}
+.bc .bc-web-citation #web-citation-error{color:#8c4937}
+.bc .bc-online-ref{margin-top:7px;font-size:10px;color:#687b68;overflow-wrap:anywhere}
+@media(max-width:600px){.bc .bc-web-reader{padding:12px}.bc .bc-web-frame-host iframe{height:75vh;min-height:440px}.bc .bc-web-citation input{font-size:16px!important}}

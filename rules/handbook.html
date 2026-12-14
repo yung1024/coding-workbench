@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-manual-version="TEMPLATE-V1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>通用示例编码手册 · TEMPLATE-V1</title>
+<style>
+:root{--paper:#f5f7fa;--ink:#1f2d3d;--muted:#5a6b7b;--blue:#2b6388;--pale:#e8f1f7;--line:#d6e0e8;--white:#fff;--radius:10px;font-family:"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}h1,h2,h3,h4,p{margin:0 0 10px}h1{font-size:28px}h2{font-size:22px;margin-top:24px}h3{font-size:18px;margin-top:18px}
+a{color:var(--blue)}header{background:var(--blue);color:#fff;padding:20px 28px}header p{opacity:.85}main{max-width:920px;margin:0 auto;padding:24px 28px 80px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}button{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:7px 14px}button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px}.muted{color:var(--muted)}
+.search{display:flex;align-items:center;gap:10px;margin:14px 0}.search input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);max-width:420px}
+.unit{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:12px 0;background:#fcfdfe}[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--pale);width:64px}
+code{background:var(--pale);padding:1px 6px;border-radius:5px}ul,ol{padding-left:22px}li{margin:5px 0}.tag{display:inline-block;background:var(--pale);border-radius:5px;padding:1px 8px;margin-right:6px;font-size:14px}
+.full-view .panel{background:none;border:0;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>通用示例编码手册</h1>
+  <p>版本 <span id="manual-version">TEMPLATE-V1</span> · 仅用于演示阅读、标注与选码流程，不含真实项目数据。</p>
+</header>
+<main>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜索编号、名称或定义，例如 V1、多选、0、X" aria-label="搜索手册">
+    <span id="search-count" class="muted">共 4 个变量</span>
+    <button id="full-view" type="button" aria-pressed="false">全部正文</button>
+  </div>
+  <nav aria-label="手册栏目">
+    <button class="nav-button" data-panel="panel-overview" aria-selected="true">总览</button>
+    <button class="nav-button" data-panel="panel-manual" aria-selected="false">指标与代码</button>
+    <button class="nav-button" data-panel="panel-rules" aria-selected="false">通用规则</button>
+    <button class="nav-button" data-panel="panel-boundaries" aria-selected="false">边界与排除</button>
+    <button class="nav-button" data-panel="panel-sources" aria-selected="false">版本与来源</button>
+  </nav>
+
+  <section class="panel" id="panel-overview" data-title="总览">
+    <h2 id="overview">总览与使用说明</h2>
+    <p>本手册配套一套通用示例量规：2 个领域（D1 内容与结构、D2 交互与实施支持）、4 个指标、4 个观测变量。变量覆盖单选、多选，以及 <code>0</code>（结构性不适用）与 <code>X</code>（无法判断）两个互斥特殊码。</p>
+    <p>编码流程：选择观测点 → 阅读对应示例材料 → 对照本手册的定义与示例 → 独立选择代码（可补充判断理由）→ 保存。所有代码只是示例，不代表任何真实课题的结论。</p>
+    <p class="muted">手册可在编码页面弹窗中查阅，也可独立打开；查阅不自动赋码。</p>
+  </section>
+
+  <section class="panel search-panel" id="panel-manual" data-title="指标与代码" hidden>
+    <h2 id="indicators">指标与代码</h2>
+    <div class="search-unit" data-title="D1 内容与结构">
+      <h3 id="domain-D1">D1 · 内容与结构</h3>
+      <p class="muted">关注材料是否清楚呈现主题、层次与可核对的来源信息。</p>
+    </div>
+    <article class="search-unit unit" id="variable-V1" data-title="V1 结构呈现">
+      <h3><span class="tag">D1 · D1-1</span>V1 · 结构呈现（单选）</h3>
+      <p>问题：材料是否清楚呈现主题、层次与阅读顺序？</p>
+      <table><thead><tr><th>代码</th><th>定义</th></tr></thead><tbody>
+        <tr><td>1</td><td>结构清晰：有明确标题与分层，读者可快速定位内容。</td></tr>
+        <tr><td>2</td><td>结构部分可见：有分段但层次、编号或顺序不完整。</td></tr>
+        <tr><td>0</td><td>不适用：材料为单一短文本，本身无结构可评估。</td></tr>
+        <tr><td>X</td><td>无法判断：材料无法打开或可见内容不足以判断。</td></tr>
+      </tbody></table>
+      <p class="muted">示例：有总标题与分节小标题记 1；只有零散段落记 2；单一短句文本记 0；打不开记 X。</p>
+    </article>
+    <article class="search-unit unit" id="variable-V2" data-title="V2 来源与版本信息">
+      <h3><span class="tag">D1 · D1-2</span>V2 · 来源与版本信息（多选）</h3>
+      <p>问题：材料是否标明出处、版本或更新信息？</p>
+      <table><thead><tr><th>代码</th><th>定义</th></tr></thead><tbody>
+        <tr><td>A</td><td>标明了来源主体或出处。</td></tr>
+        <tr><td>B</td><td>标明了版本或发布日期。</td></tr>
+        <tr><td>C</td><td>说明了更新或维护方式。</td></tr>
+        <tr><td>0</td><td>不适用：材料按设计不承载来源信息。</td></tr>
+        <tr><td>X</td><td>无法判断：来源信息不可见或无法核对。</td></tr>
+      </tbody></table>
+      <p class="muted">普通项可并存；0、X 互斥，选择后须清空其他项。</p>
+    </article>
+    <div class="search-unit" data-title="D2 交互与实施支持">
+      <h3 id="domain-D2">D2 · 交互与实施支持</h3>
+      <p class="muted">关注材料是否提供可操作的步骤、反馈与后续支持。</p>
+    </div>
+    <article class="search-unit unit" id="variable-V3" data-title="V3 操作引导">
+      <h3><span class="tag">D2 · D2-1</span>V3 · 操作引导（单选）</h3>
+      <p>问题：材料是否给出可执行的步骤或引导？</p>
+      <table><thead><tr><th>代码</th><th>定义</th></tr></thead><tbody>
+        <tr><td>1</td><td>引导明确：有完整分步说明，可据此操作。</td></tr>
+        <tr><td>2</td><td>引导部分可见：只有零散提示或步骤不完整。</td></tr>
+        <tr><td>0</td><td>不适用：材料为纯介绍性文本，按设计不含操作环节。</td></tr>
+        <tr><td>X</td><td>无法判断：材料无法打开或内容缺失。</td></tr>
+      </tbody></table>
+    </article>
+    <article class="search-unit unit" id="variable-V4" data-title="V4 反馈与支持">
+      <h3><span class="tag">D2 · D2-2</span>V4 · 反馈与支持（多选）</h3>
+      <p>问题：材料是否提供反馈入口或后续支持方式？</p>
+      <table><thead><tr><th>代码</th><th>定义</th></tr></thead><tbody>
+        <tr><td>A</td><td>提供了明确的反馈入口或联系方式。</td></tr>
+        <tr><td>B</td><td>提供了常见问题或使用说明。</td></tr>
+        <tr><td>C</td><td>提供了后续更新或维护方式。</td></tr>
+        <tr><td>0</td><td>不适用：材料按设计不设反馈或支持环节。</td></tr>
+        <tr><td>X</td><td>无法判断：相关信息不可见或无法核对。</td></tr>
+      </tbody></table>
+    </article>
+  </section>
+
+  <section class="panel search-panel" id="panel-rules" data-title="通用规则" hidden>
+    <h2 id="rules">通用规则</h2>
+    <div class="search-unit" data-title="只依据可见内容"><p>只依据当前材料中直接可见的文字、结构或功能入口判断，不推断、不引入外部资料。</p></div>
+    <div class="search-unit" data-title="单选与多选"><p>单选变量只选一个主码；多选变量的普通项可并存，0 与 X 为互斥码，选择后须清空其他项。</p></div>
+    <div class="search-unit" data-title="0与X互斥"><p>0 表示结构性不适用，X 表示信息不足或材料不可读；两者互不替代，也不因找不到材料而自动赋值。</p></div>
+    <div class="search-unit" data-title="阅读入口不等于推荐码"><p>固定阅读入口只表示本点建议从哪里开始阅读，不表示证据充分或推荐某个代码。</p></div>
+    <div class="search-unit" data-title="判断理由可选"><p>判断理由与引用为可选补充，不填写不影响代码本身；待核问题应如实记录，不改写为结论。</p></div>
+  </section>
+
+  <section class="panel search-panel" id="panel-boundaries" data-title="边界与排除" hidden>
+    <h2 id="boundaries">边界与排除</h2>
+    <div class="search-unit" data-title="边界区分"><ul><li>结构清晰度评价可见的层次与顺序，不评价内容观点是否正确。</li><li>来源信息只记录是否标明，不保证来源真实或链接可用。</li><li>操作引导只记录是否给出步骤，不评价操作步骤是否真的有效。</li><li>反馈支持只记录是否提供入口与说明，不保证一定能得到回应。</li></ul></div>
+    <div class="search-unit" data-title="排除项"><ul><li>不以材料的篇幅、排版美观程度或他人评价作为赋码依据。</li><li>不把示例中出现的虚构机构、产品或人物当作真实来源。</li><li>不将标注关联、备注或待核问题自动转换为最终代码。</li></ul></div>
+  </section>
+
+  <section class="panel" id="panel-sources" data-title="版本与来源" hidden>
+    <h2 id="sources">版本与来源</h2>
+    <p>手册版本：<code>TEMPLATE-V1</code>；日期：2026-12-14。</p>
+    <p>本手册与示例材料均为模板自带的虚构演示内容，供使用者熟悉编码流程。定制时请替换 <code>data/manual.js</code>、<code>data/manual-labels.js</code> 与本页面。</p>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const VERSION=document.documentElement.dataset.manualVersion||'TEMPLATE-V1';
+  const params=new URLSearchParams(location.search);
+  const panels=Array.from(document.querySelectorAll('.panel'));
+  const buttons=Array.from(document.querySelectorAll('.nav-button'));
+  const search=document.getElementById('search'),count=document.getElementById('search-count');
+  const fullButton=document.getElementById('full-view');
+  const units=Array.from(document.querySelectorAll('.search-unit'));
+  let currentPanel=params.get('panel')||'panel-overview',fullView=params.get('full')==='1',domain='all',viewTarget='overview',queued=false;
+  const norm=v=>v.replace(/\s+/g,' ').trim().toLowerCase();
+  const text=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),p=[];while(w.nextNode())p.push(w.currentNode.textContent);return p.join(' ').replace(/\s+/g,' ').trim();};
+  const index=units.map(el=>({el,text:norm(text(el)+(el.dataset.title||''))}));
+  function post(){if(window.parent===window||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;window.parent.postMessage({type:'bc-manual-position',version:VERSION,target:viewTarget,y:window.scrollY,query:search.value,full:fullView,domain},'*');});}
+  function target(id){viewTarget=/^[a-zA-Z][a-zA-Z0-9-]{0,100}$/.test(id)?id:'overview';const u=new URL(location.href);u.hash=viewTarget;u.searchParams.delete('y');history.replaceState(null,'',u.href);post();}
+  function applySearch(){const q=norm(search.value);let shown=0;index.forEach(u=>{const hit=!q||u.text.includes(q);u.el.hidden=!hit;if(hit)shown++;});count.textContent=q?'匹配 '+shown+' 段':'共 '+units.length+' 段';}
+  function panel(id,scroll){currentPanel=id;buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.panel===id)));panels.forEach(p=>{p.hidden=!fullView&&p.id!==id;});if(scroll!==false)window.scrollTo({top:0,behavior:'instant'});target(id);applySearch();}
+  buttons.forEach(b=>b.onclick=()=>panel(b.dataset.panel));
+  search.oninput=()=>{applySearch();post();};
+  fullButton.onclick=()=>{fullView=!fullView;document.body.classList.toggle('full-view',fullView);fullButton.setAttribute('aria-pressed',String(fullView));fullButton.textContent=fullView?'分栏阅读':'全部正文';panel(currentPanel,false);};
+  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1),el=id&&document.getElementById(id);if(el){el.scrollIntoView({block:'start'});target(id);}});
+  const point=params.get('point'),y=Number(params.get('y'));
+  if(point){const el=document.getElementById('variable-'+point);if(el){if(el.closest('.panel')?.hidden)panel(el.closest('.panel').id,false);requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));target('variable-'+point);}}
+  else if(params.get('q'))search.value=params.get('q').slice(0,1000);
+  applySearch();
+  if(Number.isFinite(y)&&y>=0)requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
+  panel(currentPanel,!point&&!Number.isFinite(y));
+  requestAnimationFrame(post);
+})();
+</script>
+</body>
+</html>
