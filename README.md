@@ -157,6 +157,29 @@ node --test tests/*.test.mjs                # 全部 JS 测试
 
 ---
 
+## 给 Agent 的一键部署提示词
+
+把下面整段复制给任意编码 Agent（CodeBuddy、Claude Code 等），它即可完成拉取、校验、启动和自检。该项目是纯静态本地工具，不需要数据库、后端或云服务。
+
+```text
+请一键拉取并部署「编码通用工作台」。
+
+仓库地址：https://github.com/yung1024/coding-workbench.git
+目标目录：请自选一个本地目录，例如 ~/Projects/coding-workbench（若已存在则更新，不存在则克隆）。
+
+步骤：
+1. 克隆或更新：目标目录不存在就 git clone <仓库地址> <目标目录>；已存在就进入目录执行 git pull。
+2. 环境检查：确认本机有 Python 3 和 Node.js；运行 node scripts/validate-platform.mjs，应输出 DEMO-01 校验通过（2 份材料 / 4 个变量）。
+3. 运行测试：node --test tests/*.test.mjs，确认全部通过。
+4. 启动本地静态服务：python3 -m http.server 8768 --bind 127.0.0.1；若 8768 被占用，换一个空闲端口（如 18768）。
+5. 自检：打开 http://127.0.0.1:<端口>/，确认页面标题为「编码通用工作台」、示例材料可加载、DEMO-01 的 V1–V4 可切换、浏览器无 404 和 JS 报错。
+6. 汇报：告诉我最终访问地址、实际端口、校验与测试结果，并保持服务运行，工作目录留在 <目标目录>。
+
+注意：不要修改任何配置、示例材料或量规；这是纯静态本地工作台，不需要数据库、后端、云端服务或额外依赖。
+```
+
+---
+
 ## 设计约定
 
 - 默认纯静态本地运行：`assets/runtime-config.js` 中 `BC_SERVER.enabled = false`，材料加载不会请求任何同步服务。
